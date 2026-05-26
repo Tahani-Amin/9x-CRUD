@@ -43,16 +43,16 @@ useEffect(() => {
   return () => clearTimeout(timeout)
 }, [search])
 
-  const onDelete = async (id) => {
-    if (!confirm('Would you like to delete this user?')) return
-    try {
-      await deleteUser(id)
-      toast.success('User deleted')
-      fetchUsers()
-    } catch (error) {
-      toast.error('Failed to delete user')
-    }
+const onDelete = async (id) => {
+  if (!confirm('Would you like to delete this user?')) return
+  try {
+    await deleteUser(id)
+    toast.success('User deleted')
+    fetchUsers(search, page)
+  } catch (error) {
+    toast.error('Failed to delete user')
   }
+}
 
   const openCreate = () => { setSelected(null); setModalOpen(true) }
   const openEdit = (user) => { setSelected(user); setModalOpen(true) }
