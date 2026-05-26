@@ -3,8 +3,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="navbar-inner">
         <div className="navbar-logo">
-          <span className="logo-badge">9X</span>
-          <span className="logo-text">Markets</span>
+          <img src="/9x-logo.png" alt="9X Markets" className="logo-img" />
           <span className="logo-divider">/</span>
           <span className="logo-section">User Management</span>
         </div>
