@@ -12,62 +12,64 @@ export default function Users() {
   const [search, setSearch] = useState('')
   const [modalOpen, setModalOpen] = useState(false)
   const [selected, setSelected] = useState(null)
-  const navigate = useNavigate()
   const [page, setPage] = useState(0)
-const limit = 10
+  const limit = 10
+  const navigate = useNavigate()
 
-const fetchUsers = async (query = '', currentPage = 0) => {
-  setLoading(true)
-  try {
-    const params = {
-      search: query || undefined,
-      limit,
-      offset: currentPage * limit
+  const fetchUsers = async (query = '', currentPage = 0) => {
+    setLoading(true)
+    try {
+      const params = {
+        search: query || undefined,
+        limit,
+        offset: currentPage * limit
+      }
+      const res = await getUsers(params)
+      setUsers(res.data)
+    } catch (error) {
+      toast.error('Failed to load users')
+    } finally {
+      setLoading(false)
     }
-    const res = await getUsers(params)
-    setUsers(res.data)
-  } catch (error) {
-    toast.error('Failed to load users')
-  } finally {
-    setLoading(false)
   }
-}
 
   useEffect(() => { fetchUsers() }, [])
 
-useEffect(() => {
-  const timeout = setTimeout(() => {
-    setPage(0)
-    fetchUsers(search, 0)
-  }, 400)
-  return () => clearTimeout(timeout)
-}, [search])
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setPage(0)
+      fetchUsers(search, 0)
+    }, 400)
+    return () => clearTimeout(timeout)
+  }, [search])
 
-const onDelete = async (id) => {
-  if (!confirm('Would you like to delete this user?')) return
-  try {
-    await deleteUser(id)
-    toast.success('User deleted')
-    fetchUsers(search, page)
-  } catch (error) {
-    toast.error('Failed to delete user')
+  const onDelete = async (id) => {
+    if (!confirm('Would you like to delete this user?')) return
+    try {
+      await deleteUser(id)
+      toast.success('User deleted')
+      fetchUsers(search, page)
+    } catch (error) {
+      toast.error('Failed to delete user')
+    }
   }
-}
 
   const openCreate = () => { setSelected(null); setModalOpen(true) }
   const openEdit = (user) => { setSelected(user); setModalOpen(true) }
   const onSaved = () => { setModalOpen(false); fetchUsers(search) }
-const goNext = () => {
-  const next = page + 1
-  setPage(next)
-  fetchUsers(search, next)
-}
 
-const goPrev = () => {
-  const prev = page - 1
-  setPage(prev)
-  fetchUsers(search, prev)
-}
+  const goNext = () => {
+    const next = page + 1
+    setPage(next)
+    fetchUsers(search, next)
+  }
+
+  const goPrev = () => {
+    const prev = page - 1
+    setPage(prev)
+    fetchUsers(search, prev)
+  }
+
   return (
     <div className="page">
       <div className="page-header">
@@ -77,6 +79,7 @@ const goPrev = () => {
         </div>
         <button className="button-primary" onClick={openCreate}>+ Add user</button>
       </div>
+
       <StatsBar users={users} />
 
       <div className="toolbar">
@@ -88,82 +91,84 @@ const goPrev = () => {
         />
       </div>
 
-{loading ? (
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Role</th>
-        <th>Status</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      {[...Array(5)].map((_, index) => (
-        <SkeletonRow key={index} />
-      ))}
-    </tbody>
-  </table>
-) : users.length === 0 ? (
-  <div className="empty">No users found</div>
-) : (
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Role</th>
-        <th>Status</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      {users.map(user => (
-        <tr key={user.id}>
-          <td>{user.name}</td>
-          <td>{user.email}</td>
-          <td>{user.role}</td>
-          <td>
-            <span className={user.is_active ? 'badge-active' : 'badge-inactive'}>
-              {user.is_active ? 'Active' : 'Inactive'}
-            </span>
-          </td>
-          <td className="actions">
-            <button onClick={() => navigate(`/users/${user.id}`)}>View</button>
-            <button onClick={() => openEdit(user)}>Edit</button>
-            <button className="danger" onClick={() => onDelete(user.id)}>Delete</button>
-          </td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-)}
- <div className="pagination">
-        <button
-          className="page-button"
-          onClick={goPrev}
-          disabled={page === 0}
-        >
-          ← Prev
-        </button>
-        <span className="page-info">Page {page + 1}</span>
-        <button
-          className="page-button"
-          onClick={goNext}
-          disabled={users.length < limit}
-        >
-          Next →
-        </button>
-      </div>
-      {modalOpen && (
-  <UserModal
-    user={selected}
-    onClose={() => setModalOpen(false)}
-    onSaved={onSaved}
-  />
-)}
+      {loading ? (
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...Array(5)].map((_, index) => (
+              <SkeletonRow key={index} />
+            ))}
+          </tbody>
+        </table>
+      ) : users.length === 0 ? (
+        <div className="empty">No users found</div>
+      ) : (
+        <>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {users.map(user => (
+                <tr key={user.id}>
+                  <td>{user.name}</td>
+                  <td>{user.email}</td>
+                  <td>{user.role}</td>
+                  <td>
+                    <span className={user.is_active ? 'badge-active' : 'badge-inactive'}>
+                      {user.is_active ? 'Active' : 'Inactive'}
+                    </span>
+                  </td>
+                  <td className="actions">
+                    <button onClick={() => navigate(`/users/${user.id}`)}>View</button>
+                    <button onClick={() => openEdit(user)}>Edit</button>
+                    <button className="danger" onClick={() => onDelete(user.id)}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="pagination">
+            <button
+              className="page-button"
+              onClick={goPrev}
+              disabled={page === 0}
+            >
+              ← Prev
+            </button>
+            <span className="page-info">Page {page + 1}</span>
+            <button
+              className="page-button"
+              onClick={goNext}
+              disabled={users.length < limit}
+            >
+              Next →
+            </button>
+          </div>
+        </>
+      )}
 
+      {modalOpen && (
+        <UserModal
+          user={selected}
+          onClose={() => setModalOpen(false)}
+          onSaved={onSaved}
+        />
+      )}
     </div>
   )
 }
