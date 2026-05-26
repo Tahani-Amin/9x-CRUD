@@ -37,9 +37,10 @@ export default function UserDetail() {
     }
   }
 
-  const onSaved = () => {
-    setModalOpen(false)
-  }
+const onSaved = () => {
+  setModalOpen(false)
+  fetchUser()
+}
 
   if (loading) return <div className="loading">Loading...</div>
   if (!user) return null
