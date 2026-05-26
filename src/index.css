@@ -468,3 +468,82 @@ tr:hover td {
   padding: 14px 16px;
   border-bottom: 0.5px solid #0f141b;
 }
+@media (max-width: 768px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .stats-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search {
+    max-width: 100%;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .filter-tab {
+    flex: 1;
+    text-align: center;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .navbar-inner {
+    padding: 0 16px;
+  }
+
+  .detail-card {
+    padding: 20px 16px;
+  }
+
+  .modal {
+    margin: 0 16px;
+    max-width: 100%;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+
+  .page-header h1 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-logo {
+    gap: 6px;
+  }
+
+  .logo-section {
+    display: none;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+  }
+
+  .modal-footer button {
+    width: 100%;
+    text-align: center;
+  }
+}
