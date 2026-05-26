@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { getUsers, deleteUser } from '../services/api'
 import UserModal from '../components/UserModal'
 import StatsBar from '../components/StatsBar'
+import SkeletonRow from '../components/SkeletonRow'
 
 export default function Users() {
   const [users, setUsers] = useState([])
@@ -68,42 +69,57 @@ export default function Users() {
         />
       </div>
 
-      {loading ? (
-        <div className="loading">Loading...</div>
-      ) : users.length === 0 ? (
-        <div className="empty">No users found</div>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {users.map(user => (
-              <tr key={user.id}>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-                <td>{user.role}</td>
-                <td>
-                  <span className={user.is_active ? 'badge-active' : 'badge-inactive'}>
-                    {user.is_active ? 'Active' : 'Inactive'}
-                  </span>
-                </td>
-                <td className="actions">
-                  <button onClick={() => navigate(`/users/${user.id}`)}>View</button>
-                  <button onClick={() => openEdit(user)}>Edit</button>
-                  <button className="danger" onClick={() => onDelete(user.id)}>Delete</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+{loading ? (
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {[...Array(5)].map((_, index) => (
+        <SkeletonRow key={index} />
+      ))}
+    </tbody>
+  </table>
+) : users.length === 0 ? (
+  <div className="empty">No users found</div>
+) : (
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {users.map(user => (
+        <tr key={user.id}>
+          <td>{user.name}</td>
+          <td>{user.email}</td>
+          <td>{user.role}</td>
+          <td>
+            <span className={user.is_active ? 'badge-active' : 'badge-inactive'}>
+              {user.is_active ? 'Active' : 'Inactive'}
+            </span>
+          </td>
+          <td className="actions">
+            <button onClick={() => navigate(`/users/${user.id}`)}>View</button>
+            <button onClick={() => openEdit(user)}>Edit</button>
+            <button className="danger" onClick={() => onDelete(user.id)}>Delete</button>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
       {modalOpen && (
   <UserModal
     user={selected}

@@ -446,3 +446,25 @@ tr:hover td {
 .stat-value.inactive {
   color: #5a6272;
 }
+@keyframes shimmer {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+.skeleton {
+  background: #1e2530;
+  border-radius: 4px;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-name { height: 13px; width: 140px; }
+.skeleton-email { height: 13px; width: 180px; }
+.skeleton-role { height: 13px; width: 80px; }
+.skeleton-badge { height: 20px; width: 60px; border-radius: 3px; }
+.skeleton-actions { height: 24px; width: 100px; border-radius: 4px; }
+
+.skeleton-row td {
+  padding: 14px 16px;
+  border-bottom: 0.5px solid #0f141b;
+}
