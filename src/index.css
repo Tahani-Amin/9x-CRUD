@@ -409,3 +409,40 @@ tr:hover td {
   border-color: #3a4252;
   color: #8a8278;
 }
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #0d1117;
+  border: 0.5px solid #1e2530;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #3a4252;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 500;
+  color: #e8e4d8;
+}
+
+.stat-value.active {
+  color: #1d9e75;
+}
+
+.stat-value.inactive {
+  color: #5a6272;
+}

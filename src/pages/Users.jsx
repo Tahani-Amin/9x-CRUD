@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { getUsers, deleteUser } from '../services/api'
 import UserModal from '../components/UserModal'
+import StatsBar from '../components/StatsBar'
 
 export default function Users() {
   const [users, setUsers] = useState([])
@@ -56,6 +57,7 @@ export default function Users() {
         </div>
         <button className="button-primary" onClick={openCreate}>+ Add user</button>
       </div>
+      <StatsBar users={users} />
 
       <div className="toolbar">
         <input
