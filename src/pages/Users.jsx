@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { getUsers, deleteUser } from '../services/api'
+import UserModal from '../components/UserModal'
 
 export default function Users() {
   const [users, setUsers] = useState([])
@@ -101,6 +102,13 @@ export default function Users() {
           </tbody>
         </table>
       )}
+      {modalOpen && (
+  <UserModal
+    user={selected}
+    onClose={() => setModalOpen(false)}
+    onSaved={onSaved}
+  />
+)}
     </div>
   )
 }

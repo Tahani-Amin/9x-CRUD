@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { getUser, deleteUser } from '../services/api'
+import UserModal from '../components/UserModal'
 
 export default function UserDetail() {
   const { id } = useParams()
@@ -83,6 +84,13 @@ export default function UserDetail() {
           </div>
         </div>
       </div>
+      {modalOpen && (
+  <UserModal
+    user={user}
+    onClose={() => setModalOpen(false)}
+    onSaved={onSaved}
+  />
+)}
     </div>
   )
 }
