@@ -57,7 +57,17 @@ const onDelete = async (id) => {
   const openCreate = () => { setSelected(null); setModalOpen(true) }
   const openEdit = (user) => { setSelected(user); setModalOpen(true) }
   const onSaved = () => { setModalOpen(false); fetchUsers(search) }
+const goNext = () => {
+  const next = page + 1
+  setPage(next)
+  fetchUsers(search, next)
+}
 
+const goPrev = () => {
+  const prev = page - 1
+  setPage(prev)
+  fetchUsers(search, prev)
+}
   return (
     <div className="page">
       <div className="page-header">
@@ -129,6 +139,23 @@ const onDelete = async (id) => {
     </tbody>
   </table>
 )}
+ <div className="pagination">
+        <button
+          className="page-button"
+          onClick={goPrev}
+          disabled={page === 0}
+        >
+          ← Prev
+        </button>
+        <span className="page-info">Page {page + 1}</span>
+        <button
+          className="page-button"
+          onClick={goNext}
+          disabled={users.length < limit}
+        >
+          Next →
+        </button>
+      </div>
       {modalOpen && (
   <UserModal
     user={selected}
@@ -136,6 +163,7 @@ const onDelete = async (id) => {
     onSaved={onSaved}
   />
 )}
+
     </div>
   )
 }
