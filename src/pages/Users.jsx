@@ -1,0 +1,106 @@
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import toast from 'react-hot-toast'
+import { getUsers, deleteUser } from '../services/api'
+
+export default function Users() {
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [search, setSearch] = useState('')
+  const [modalOpen, setModalOpen] = useState(false)
+  const [selected, setSelected] = useState(null)
+  const navigate = useNavigate()
+
+  const fetchUsers = async (query = '') => {
+    setLoading(true)
+    try {
+      const params = { search: query || undefined }
+      const res = await getUsers(params)
+      setUsers(res.data)
+    } catch (error) {
+      toast.error('Failed to load users')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => { fetchUsers() }, [])
+
+  useEffect(() => {
+    const timeout = setTimeout(() => fetchUsers(search), 400)
+    return () => clearTimeout(timeout)
+  }, [search])
+
+  const onDelete = async (id) => {
+    if (!confirm('Would you like to delete this user?')) return
+    try {
+      await deleteUser(id)
+      toast.success('User deleted')
+      fetchUsers()
+    } catch (error) {
+      toast.error('Failed to delete user')
+    }
+  }
+
+  const openCreate = () => { setSelected(null); setModalOpen(true) }
+  const openEdit = (user) => { setSelected(user); setModalOpen(true) }
+  const onSaved = () => { setModalOpen(false); fetchUsers(search) }
+
+  return (
+    <div className="page">
+      <div className="page-header">
+        <div>
+          <h1>User Management</h1>
+          <p className="subtitle">Manage platform users</p>
+        </div>
+        <button className="button-primary" onClick={openCreate}>+ Add user</button>
+      </div>
+
+      <div className="toolbar">
+        <input
+          className="search"
+          placeholder="Search by name, email, role..."
+          value={search}
+          onChange={event => setSearch(event.target.value)}
+        />
+      </div>
+
+      {loading ? (
+        <div className="loading">Loading...</div>
+      ) : users.length === 0 ? (
+        <div className="empty">No users found</div>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.map(user => (
+              <tr key={user.id}>
+                <td>{user.name}</td>
+                <td>{user.email}</td>
+                <td>{user.role}</td>
+                <td>
+                  <span className={user.is_active ? 'badge-active' : 'badge-inactive'}>
+                    {user.is_active ? 'Active' : 'Inactive'}
+                  </span>
+                </td>
+                <td className="actions">
+                  <button onClick={() => navigate(`/users/${user.id}`)}>View</button>
+                  <button onClick={() => openEdit(user)}>Edit</button>
+                  <button className="danger" onClick={() => onDelete(user.id)}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  )
+}
