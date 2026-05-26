@@ -1,16 +1,52 @@
-# React + Vite
+# 9X Markets – User Management
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive CRUD application built as part of the 9X Markets frontend assessment. Connects to a live REST API to manage platform users. Designed to match the 9X Markets brand identity.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React + Vite
+- React Router
+- Axios
+- React Hot Toast
+- Plain CSS
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Core
+- View all users in a clean data table
+- Create new users via a modal form
+- Edit existing users with a prefilled form
+- Delee users with a custom confirmation modal
+- View individual user detail page
+- Search users with debounced API calls — no unnecessary requests
 
-## Expanding the ESLint configuration
+### Beyond the Brief
+- Filter users by active / inactive status — wired directly to the API
+- Server-side pagination using limit and offset query params
+- Skeleton loading rows instead of a plain loading spinner
+- Stats bar showing total, active and inactive user counts in real time
+- Form validation with inline error messages
+- Toast notifications for all success and error states
+- Custom delete confirmation modal instead of the browser defaul
+- Responsive layout that works on mobile, tablet and desktop
+- 9X Markets branded UI — dark navbar, green accent palette pulled from the brand logo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Folder Structure
+
+src/
+components/    # Navbar, UserModal, ConfirmModal, StatsBar, SkeletonRow
+pages/         # Users, UserDetail
+services/      # api.js — all axios calls in one place
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+API base URL is configured in `src/services/api.js`. Connects to the live 9X Markets assessment backend.
+
+## Notes
+
+Search is debounced at 400ms to avoid firing on every  keystroke. Pagination resets to page 1 on every new search or filter change. All API errors are caught and surfaced via toast notifications so the UI never breaks without cause or clear indicator.
