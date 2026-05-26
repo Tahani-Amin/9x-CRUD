@@ -238,3 +238,69 @@ tr:hover td {
   color: #3a4252;
   font-size: 14px;
 }
+.back-button {
+  background: transparent;
+  border: 0.5px solid #1e2530;
+  color: #5a6272;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  border-color: #3a4252;
+  color: #8a8278;
+}
+
+.detail-card {
+  background: #0d1117;
+  border: 0.5px solid #1e2530;
+  border-radius: 8px;
+  padding: 32px;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.detail-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #c9922a22;
+  border: 0.5px solid #c9922a44;
+  color: #c9922a;
+  font-size: 22px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.detail-card h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #e8e4d8;
+}
+
+.detail-rows {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 0.5px solid #12181f;
+  font-size: 13px;
+}
+
+.detail-row span:first-child {
+  color: #3a4252;
+}
+
+.detail-row span:last-child {
+  color: #8a8278;
+}
