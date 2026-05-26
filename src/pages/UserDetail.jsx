@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { getUser, deleteUser } from '../services/api'
 import UserModal from '../components/UserModal'
+import ConfirmModal from '../components/ConfirmModal'
 
 export default function UserDetail() {
   const { id } = useParams()
@@ -10,6 +11,7 @@ export default function UserDetail() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const [modalOpen, setModalOpen] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
 
   const fetchUser = async () => {
     setLoading(true)
@@ -26,16 +28,15 @@ export default function UserDetail() {
 
   useEffect(() => { fetchUser() }, [id])
 
-  const onDelete = async () => {
-    if (!confirm('Would you like to delete this user?')) return
-    try {
-      await deleteUser(id)
-      toast.success('User deleted')
-      navigate('/')
-    } catch (error) {
-      toast.error('Failed to delete user')
-    }
+const onDelete = async () => {
+  try {
+    await deleteUser(id)
+    toast.success('User deleted')
+    navigate('/')
+  } catch (error) {
+    toast.error('Failed to delete user')
   }
+}
 
 const onSaved = () => {
   setModalOpen(false)
@@ -51,7 +52,7 @@ const onSaved = () => {
         <button className="back-button" onClick={() => navigate('/')}>← Back</button>
         <div className="actions">
           <button className="button-primary" onClick={() => setModalOpen(true)}>Edit</button>
-          <button className="danger" onClick={onDelete}>Delete</button>
+          <button className="danger" onClick={() => setConfirmOpen(true)}>Delete</button>
         </div>
       </div>
 
@@ -90,6 +91,13 @@ const onSaved = () => {
     user={user}
     onClose={() => setModalOpen(false)}
     onSaved={onSaved}
+  />
+)}
+{confirmOpen && (
+  <ConfirmModal
+    message="This will permanently delete the user."
+    onConfirm={onDelete}
+    onCancel={() => setConfirmOpen(false)}
   />
 )}
     </div>

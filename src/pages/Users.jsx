@@ -5,6 +5,7 @@ import { getUsers, deleteUser } from '../services/api'
 import UserModal from '../components/UserModal'
 import StatsBar from '../components/StatsBar'
 import SkeletonRow from '../components/SkeletonRow'
+import ConfirmModal from '../components/ConfirmModal'
 
 export default function Users() {
   const [users, setUsers] = useState([])
@@ -16,6 +17,7 @@ export default function Users() {
   const limit = 10
   const navigate = useNavigate()
   const [filter, setFilter] = useState('all')
+  const [confirmId, setConfirmId] = useState(null)
 
 const fetchUsers = async (query = '', currentPage = 0, activeFilter = filter) => {
   setLoading(true)
@@ -51,16 +53,18 @@ const handleFilter = (value) => {
     return () => clearTimeout(timeout)
   }, [search])
 
-  const onDelete = async (id) => {
-    if (!confirm('Would you like to delete this user?')) return
-    try {
-      await deleteUser(id)
-      toast.success('User deleted')
-      fetchUsers(search, page)
-    } catch (error) {
-      toast.error('Failed to delete user')
-    }
+const onDelete = async () => {
+  try {
+    await deleteUser(confirmId)
+    toast.success('User deleted')
+    setConfirmId(null)
+    fetchUsers(search, page, filter)
+  } catch (error) {
+    toast.error('Failed to delete user')
   }
+}
+
+const askDelete = (id) => setConfirmId(id)
 
   const openCreate = () => { setSelected(null); setModalOpen(true) }
   const openEdit = (user) => { setSelected(user); setModalOpen(true) }
@@ -164,7 +168,7 @@ const handleFilter = (value) => {
                   <td className="actions">
                     <button onClick={() => navigate(`/users/${user.id}`)}>View</button>
                     <button onClick={() => openEdit(user)}>Edit</button>
-                    <button className="danger" onClick={() => onDelete(user.id)}>Delete</button>
+                    <button className="danger" onClick={() => askDelete(user.id)}>Delete</button>
                   </td>
                 </tr>
               ))}
@@ -197,6 +201,13 @@ const handleFilter = (value) => {
           onSaved={onSaved}
         />
       )}
+      {confirmId && (
+  <ConfirmModal
+    message="This will permanently delete the user."
+    onConfirm={onDelete}
+    onCancel={() => setConfirmId(null)}
+  />
+)}
     </div>
   )
 }
