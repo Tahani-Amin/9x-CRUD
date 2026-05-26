@@ -25,7 +25,7 @@ export default function UserModal({ user, onClose, onSaved }) {
     const newErrors = {}
     if (!name || name.length < 2) newErrors.name = 'Name must be at least 2 characters'
     if (!email || !email.includes('@')) newErrors.email = 'Valid email is required'
-    if (role && role.length > 50) newErrors.role = 'Role must be under 50 characters'
+    if (!role) newErrors.role = 'Please select a role'
     return newErrors
   }
 
@@ -80,15 +80,19 @@ export default function UserModal({ user, onClose, onSaved }) {
           {errors.email && <span className="field-error">{errors.email}</span>}
         </div>
 
-        <div className="form-group">
-          <label>Role</label>
-          <input
-            value={role}
-            onChange={event => setRole(event.target.value)}
-            placeholder="Trader"
-          />
-          {errors.role && <span className="field-error">{errors.role}</span>}
-        </div>
+<div className="form-group">
+  <label>Role</label>
+  <select value={role} onChange={event => setRole(event.target.value)}>
+    <option value="">Select a role</option>
+    <option value="trader">Trader</option>
+    <option value="analyst">Analyst</option>
+    <option value="compliance">Compliance</option>
+    <option value="developer">Developer</option>
+    <option value="intern">Intern</option>
+    <option value="admin">Admin</option>
+  </select>
+  {errors.role && <span className="field-error">{errors.role}</span>}
+</div>
 
         {editing && (
           <div className="form-group">
