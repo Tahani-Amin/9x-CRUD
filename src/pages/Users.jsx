@@ -15,23 +15,31 @@ export default function Users() {
   const [page, setPage] = useState(0)
   const limit = 10
   const navigate = useNavigate()
+  const [filter, setFilter] = useState('all')
 
-  const fetchUsers = async (query = '', currentPage = 0) => {
-    setLoading(true)
-    try {
-      const params = {
-        search: query || undefined,
-        limit,
-        offset: currentPage * limit
-      }
-      const res = await getUsers(params)
-      setUsers(res.data)
-    } catch (error) {
-      toast.error('Failed to load users')
-    } finally {
-      setLoading(false)
+const fetchUsers = async (query = '', currentPage = 0, activeFilter = filter) => {
+  setLoading(true)
+  try {
+    const params = {
+      search: query || undefined,
+      limit,
+      offset: currentPage * limit
     }
+    if (activeFilter === 'active') params.is_active = true
+    if (activeFilter === 'inactive') params.is_active = false
+    const res = await getUsers(params)
+    setUsers(res.data)
+  } catch (error) {
+    toast.error('Failed to load users')
+  } finally {
+    setLoading(false)
   }
+}
+const handleFilter = (value) => {
+  setFilter(value)
+  setPage(0)
+  fetchUsers(search, 0, value)
+}
 
   useEffect(() => { fetchUsers() }, [])
 
@@ -82,14 +90,34 @@ export default function Users() {
 
       <StatsBar users={users} />
 
-      <div className="toolbar">
-        <input
-          className="search"
-          placeholder="Search by name, email, role..."
-          value={search}
-          onChange={event => setSearch(event.target.value)}
-        />
-      </div>
+<div className="toolbar">
+  <input
+    className="search"
+    placeholder="Search by name, email, role..."
+    value={search}
+    onChange={event => setSearch(event.target.value)}
+  />
+  <div className="filter-tabs">
+    <button
+      className={filter === 'all' ? 'filter-tab active' : 'filter-tab'}
+      onClick={() => handleFilter('all')}
+    >
+      All
+    </button>
+    <button
+      className={filter === 'active' ? 'filter-tab active' : 'filter-tab'}
+      onClick={() => handleFilter('active')}
+    >
+      Active
+    </button>
+    <button
+      className={filter === 'inactive' ? 'filter-tab active' : 'filter-tab'}
+      onClick={() => handleFilter('inactive')}
+    >
+      Inactive
+    </button>
+  </div>
+</div>
 
       {loading ? (
         <table>
