@@ -13,26 +13,35 @@ export default function Users() {
   const [modalOpen, setModalOpen] = useState(false)
   const [selected, setSelected] = useState(null)
   const navigate = useNavigate()
+  const [page, setPage] = useState(0)
+const limit = 10
 
-  const fetchUsers = async (query = '') => {
-    setLoading(true)
-    try {
-      const params = { search: query || undefined }
-      const res = await getUsers(params)
-      setUsers(res.data)
-    } catch (error) {
-      toast.error('Failed to load users')
-    } finally {
-      setLoading(false)
+const fetchUsers = async (query = '', currentPage = 0) => {
+  setLoading(true)
+  try {
+    const params = {
+      search: query || undefined,
+      limit,
+      offset: currentPage * limit
     }
+    const res = await getUsers(params)
+    setUsers(res.data)
+  } catch (error) {
+    toast.error('Failed to load users')
+  } finally {
+    setLoading(false)
   }
+}
 
   useEffect(() => { fetchUsers() }, [])
 
-  useEffect(() => {
-    const timeout = setTimeout(() => fetchUsers(search), 400)
-    return () => clearTimeout(timeout)
-  }, [search])
+useEffect(() => {
+  const timeout = setTimeout(() => {
+    setPage(0)
+    fetchUsers(search, 0)
+  }, 400)
+  return () => clearTimeout(timeout)
+}, [search])
 
   const onDelete = async (id) => {
     if (!confirm('Would you like to delete this user?')) return
